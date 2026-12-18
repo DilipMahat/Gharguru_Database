@@ -1,0 +1,15 @@
+{
+  "name": "database",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GharGuru database layer: MongoDB connection, Mongoose models and seed scripts",
+  "scripts": {
+    "seed:admin": "node seeds/seedAdmin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "mongoose": "^9.13.4"
+  }
+}
