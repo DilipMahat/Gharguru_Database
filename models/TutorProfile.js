@@ -13,6 +13,21 @@ const tutorProfileSchema = new mongoose.Schema(
     area: { type: String, trim: true, default: "" },
     bio: { type: String, trim: true, default: "" },
     availability: { type: [String], default: [] },
+    location: {
+      type: { type: String, enum: ["Point"] },
+      coordinates: {
+        type: [Number],
+        default: undefined,
+        validate: {
+          validator: (v) =>
+            v === undefined ||
+            (v.length === 2 &&
+              v[0] >= -180 && v[0] <= 180 &&
+              v[1] >= -90 && v[1] <= 90),
+          message: "coordinates must be [longitude, latitude]",
+        },
+      },
+    },
     documents: [
       {
         name: { type: String, trim: true },
@@ -31,6 +46,8 @@ const tutorProfileSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+tutorProfileSchema.index({ location: "2dsphere" });
 
 const TutorProfile = mongoose.model("TutorProfile", tutorProfileSchema);
 
